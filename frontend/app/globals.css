@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --background-secondary: #0f172a;
+  --card: rgba(15, 23, 42, 0.72);
+  --card-solid: #111827;
+
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+
+  --secondary: #06b6d4;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  --border: rgba(255,255,255,.08);
+
+  --shadow:
+    0 20px 60px rgba(0,0,0,.35);
+}
+
+/* ===========================
+   Base
+=========================== */
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+
+  background:
+      radial-gradient(circle at top right,#312e81 0%,transparent 25%),
+      radial-gradient(circle at bottom left,#0f766e 0%,transparent 25%),
+      var(--background);
+
+  color:var(--foreground);
+
+  font-family:
+      var(--font-space-grotesk),
+      Inter,
+      Segoe UI,
+      sans-serif;
+
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#050816;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#3b82f6;
+    border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#2563eb;
+}
+
+/* Firefox */
+
+*{
+    scrollbar-width:thin;
+    scrollbar-color:#3b82f6 #050816;
+}
+
+/* ===========================
+   Selection
+=========================== */
+
+::selection{
+    background:#3b82f655;
+    color:white;
+}
+
+/* ===========================
+   Links
+=========================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+    transition:.25s;
+}
+
+/* ===========================
+   Headings
+=========================== */
+
+h1,h2,h3,h4,h5,h6{
+    margin:0;
+    font-weight:700;
+    letter-spacing:-0.02em;
+}
+
+p{
+    color:var(--muted);
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:14px;
+
+    padding:14px 18px;
+
+    outline:none;
+
+    transition:.25s;
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#94a3b8;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+      0 0 0 4px rgba(99,102,241,.18);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+button{
+
+    cursor:pointer;
+
+    border:none;
+
+    transition:.25s;
+}
+
+button:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+}
+
+/* ===========================
+   Glass Card
+=========================== */
+
+.glass{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:var(--shadow);
+
+    border-radius:24px;
+}
+
+/* ===========================
+   Primary Button
+=========================== */
+
+.btn-primary{
+
+    background:
+    linear-gradient(
+        135deg,
+        #6366f1,
+        #06b6d4
+    );
+
+    color:white;
+
+    padding:.9rem 1.6rem;
+
+    border-radius:14px;
+
+    font-weight:600;
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 12px 40px rgba(79,70,229,.4);
+}
+
+/* ===========================
+   Secondary Button
+=========================== */
+
+.btn-secondary{
+
+    background:transparent;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+    padding:.9rem 1.6rem;
+
+    border-radius:14px;
+}
+
+.btn-secondary:hover{
+
+    background:rgba(255,255,255,.05);
+}
+
+/* ===========================
+   Container
+=========================== */
+
+.container{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+}
+
+/* ===========================
+   Gradient Text
+=========================== */
+
+.gradient-text{
+
+    background:
+    linear-gradient(
+        90deg,
+        #6366f1,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+/* ===========================
+   Grid Background
+=========================== */
+
+.grid-pattern{
+
+    background-image:
+    linear-gradient(
+        rgba(255,255,255,.04) 1px,
+        transparent 1px
+    ),
+    linear-gradient(
+        90deg,
+        rgba(255,255,255,.04) 1px,
+        transparent 1px
+    );
+
+    background-size:40px 40px;
+}
+
+/* ===========================
+   Animations
+=========================== */
+
+.fade-up{
+
+    animation:fadeUp .6s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}
+
+.float{
+
+    animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%,100%{
+
+        transform:translateY(0px);
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+    }
+}
+
+/* ===========================
+   Utility
+=========================== */
+
+.mono{
+    font-family:
+    var(--font-ibm-plex-mono),
+    monospace;
+}
+
+.text-muted{
+    color:var(--muted);
+}
+
+.shadow-glow{
+    box-shadow:
+    0 0 35px rgba(99,102,241,.35);
+}
+
+.border-gradient{
+    border:1px solid rgba(99,102,241,.25);
+}
