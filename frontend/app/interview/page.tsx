@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getToken } from "@/lib/auth";
 import { AppShell, Card, GradientButton, OutlineButton, Metric } from "@/components/shell";
 
-export default function Interview() {
+function InterviewContent() {
   const router = useRouter();
   const params = useSearchParams();
   const interviewId = params.get("interviewId");
@@ -186,5 +186,13 @@ export default function Interview() {
         </div>
       </div>
     </AppShell>
+  );
+}
+
+export default function Interview() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#050816] text-white flex items-center justify-center">Loading...</div>}>
+      <InterviewContent />
+    </Suspense>
   );
 }
