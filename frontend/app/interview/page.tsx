@@ -28,7 +28,7 @@ function InterviewContent() {
           return;
         }
 
-        const res = await fetch(`http://localhost:8080/interview/question?interviewId=${interviewId}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/interview/question?interviewId=${interviewId}`, {
           method: "GET",
           headers: {
             "Authorization": `Bearer ${token}`,
@@ -56,7 +56,7 @@ function InterviewContent() {
 
       const token = getToken();
 
-      const res = await fetch("http://localhost:8080/interview/answer", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
